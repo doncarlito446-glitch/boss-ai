@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOSS AI — Kelas dari Rumah, Waktu Bisa Diatur</title>
+<meta name="description" content="Kelas dari rumah bersama Pemilik Ai. Belajar membuat asisten AI yang bisa kerja sendiri, tanpa harus bisa membuat program komputer. Untuk jualan, isi media sosial, urusan kantor, dan WhatsApp usaha.">
+<style>
+  :root{
+    --bg:#0f172a; --bg2:#111c33; --card:#ffffff; --ink:#14213d; --muted:#5b6b82;
+    --accent:#f59e0b; --accent2:#0ea5e9; --wa:#25d366; --wa-dark:#128c4a;
+    --line:#e5eaf2; --soft:#f4f7fc; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--soft);line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:960px;margin:0 auto;padding:0 18px}
+  header{background:linear-gradient(160deg,var(--bg),var(--bg2) 60%,#173a5e);color:#fff;padding:56px 0 48px}
+  .badge{display:inline-block;background:rgba(245,158,11,.16);color:#fcd34d;border:1px solid rgba(245,158,11,.45);border-radius:999px;padding:4px 14px;font-size:.82rem;font-weight:600;letter-spacing:.02em}
+  h1{font-size:clamp(1.9rem,6vw,3.1rem);line-height:1.15;margin:18px 0 14px}
+  h1 .hl{color:var(--accent)}
+  .lead{font-size:clamp(1rem,2.6vw,1.18rem);color:#cbd5e1;max-width:680px;margin:0 0 24px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;padding:0;list-style:none}
+  .meta li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font-size:.9rem}
+  .btn{display:inline-block;background:var(--wa);color:#062b16;font-weight:700;text-decoration:none;border-radius:12px;padding:14px 26px;font-size:1.02rem;box-shadow:0 6px 18px rgba(37,211,102,.35)}
+  .btn:hover{background:#1fb857}
+  .btn small{display:block;font-weight:500;font-size:.82rem;color:#0b3d20}
+  .note{color:#94a3b8;font-size:.88rem;margin-top:14px}
+  main{padding:40px 0 8px}
+  section{margin-bottom:40px}
+  h2{font-size:clamp(1.35rem,4vw,1.8rem);margin:0 0 6px;line-height:1.25}
+  .sub{color:var(--muted);margin:0 0 20px}
+  .grid{display:grid;gap:14px}
+  @media(min-width:640px){.grid.cols2{grid-template-columns:1fr 1fr}.grid.cols3{grid-template-columns:repeat(3,1fr)}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .card h3{margin:0 0 8px;font-size:1.05rem}
+  .card p{margin:0;color:var(--muted);font-size:.95rem}
+  .icon{font-size:1.5rem;line-height:1;margin-bottom:10px}
+  ul.check{list-style:none;margin:0;padding:0}
+  ul.check li{padding:10px 0 10px 32px;position:relative;border-bottom:1px dashed var(--line)}
+  ul.check li:last-child{border-bottom:none}
+  ul.check li::before{content:"✓";position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;background:#dcfce7;color:var(--wa-dark);font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+  .sesi{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+  .sesi .no{flex:0 0 44px;height:44px;border-radius:12px;background:linear-gradient(145deg,var(--accent2),#2563eb);color:#fff;font-weight:800;font-size:1.15rem;display:flex;align-items:center;justify-content:center}
+  .sesi h3{margin:0 0 4px;font-size:1.02rem}
+  .sesi p{margin:0;color:var(--muted);font-size:.93rem}
+  .sesi .dur{margin-left:auto;flex:0 0 auto;color:var(--muted);font-size:.82rem;font-weight:600;white-space:nowrap;padding-top:4px}
+  .jadwal{background:#fffbeb;border:1px solid #fde68a;border-radius:var(--radius);padding:22px;text-align:center}
+  .jadwal .big{font-size:1.25rem;font-weight:800;margin:6px 0}
+  .jadwal p{margin:4px 0;color:#92400e}
+  .harga-grid{display:grid;gap:16px}
+  @media(min-width:760px){.harga-grid{grid-template-columns:repeat(3,1fr);align-items:stretch}}
+  .paket{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px 22px;display:flex;flex-direction:column;position:relative}
+  .paket.populer{border-color:var(--accent);box-shadow:0 12px 30px rgba(245,158,11,.18)}
+  .paket .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--accent);color:#451a03;font-size:.75rem;font-weight:800;letter-spacing:.05em;padding:4px 14px;border-radius:999px;white-space:nowrap}
+  .paket h3{margin:2px 0 2px;font-size:1.1rem;text-align:center}
+  .paket .untuk{text-align:center;color:var(--muted);font-size:.88rem;margin:0 0 14px}
+  .paket .angka{text-align:center;font-size:1.9rem;font-weight:800;line-height:1.1}
+  .paket .angka span{font-size:.9rem;font-weight:600;color:var(--muted)}
+  .paket ul{list-style:none;margin:18px 0 22px;padding:0;font-size:.93rem;flex:1}
+  .paket ul li{padding:6px 0 6px 26px;position:relative}
+  .paket ul li::before{content:"✓";position:absolute;left:0;color:var(--wa-dark);font-weight:800}
+  .paket .btn{text-align:center;padding:12px 16px;font-size:.98rem}
+  .usulan{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:12px;padding:14px 18px;font-weight:600;text-align:center;margin-bottom:20px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+  summary{font-weight:700;cursor:pointer}
+  details p{margin:10px 0 2px;color:var(--muted)}
+  .cta{background:linear-gradient(160deg,var(--bg),#173a5e);color:#fff;border-radius:20px;padding:36px 24px;text-align:center}
+  .cta h2{color:#fff}
+  .cta p{color:#cbd5e1;max-width:560px;margin:8px auto 24px}
+  footer{padding:28px 0 90px;text-align:center;color:var(--muted);font-size:.88rem}
+  .sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 16px;display:flex;justify-content:center;z-index:10}
+  .sticky .btn{width:100%;max-width:520px;text-align:center;padding:13px 16px}
+  @media(min-width:760px){.sticky{display:none}footer{padding-bottom:40px}}
+</style>
+<meta property="og:title" content="BOSS AI — Belajar Punya Asisten AI Sendiri, Tanpa Ribet!">
+<meta property="og:description" content="Kelas dari rumah, jadwal fleksibel, bersama Pemilik Ai. Pulang bawa asisten AI sendiri.">
+<meta property="og:image" content="">
+</head>
+<body><div style="text-align:center;padding:24px 16px 0"><img src="poster.webp" alt="Poster kelas BOSS AI" style="max-width:420px;width:100%;border-radius:16px"></div>
+
+
+<header>
+  <div class="wrap">
+    <span class="badge">Kelas dari Rumah · Waktu Bisa Diatur · Tanpa Membuat Program Komputer</span>
+    <h1>BOSS AI: <span class="hl">Punya Asisten AI yang Bisa Kerja Sendiri</span></h1>
+    <p class="lead">AI penjawab chat hanya menjawab kalau ditanya. Contohnya, ia menjawab harga saat pembeli bertanya. Asisten AI yang bisa kerja sendiri berbeda. Kamu beri tugas. Ia kerjakan sampai selesai. Lalu ia lapor hasilnya. Di kelas ini, kamu belajar membuatnya. Contohnya untuk jualan, membuat tulisan, urusan kantor, dan WhatsApp usaha.</p>
+    <ul class="meta">
+      <li>🗓️ Waktu bisa diatur · belajar dari rumah lewat Zoom atau Google Meet</li>
+      <li>👥 Untuk pemilik usaha, penjual, pembuat isi media sosial, dan pekerja kantor</li>
+      <li>💻 Cukup pakai HP dan komputer biasa</li>
+      <li>🎓 Dapat surat tanda selesai dan rekaman kelas</li>
+    </ul>
+    <a class="btn" href="https://wa.me/62895377009084?text=Halo%20Bos%20Doyok%2C%20saya%20mau%20daftar%20kelas%20%22BOSS%20AI%22.%0ANama%3A%20%0ABidang%20usaha%2Fpekerjaan%3A%20%0APilihan%20harga%3A%20Daftar%20Lebih%20Awal%20%2F%20Harga%20Biasa%20%2F%20Paket%20Lengkap">Daftar lewat WhatsApp<small>Chat langsung ke 0895-3770-09084</small></a>
+    <p class="note">Penyelenggara: <strong>Pemilik Ai</strong> · Tempat terbatas. Supaya setiap peserta bisa dibantu saat latihan.</p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <section>
+    <h2>Kenapa ikut kelas ini?</h2>
+    <p class="sub">Ini bukan pelajaran sulit yang hanya didengar. Setiap pertemuan ada latihan. Kamu langsung pakai untuk pekerjaanmu sendiri. Contohnya membuat tulisan jualan untuk tokomu.</p>
+    <div class="grid cols2">
+      <div class="card"><div class="icon">🤖</div><h3>Kenal asisten AI yang bisa kerja sendiri</h3><p>Kamu jadi tahu bedanya dengan AI penjawab chat. AI penjawab chat hanya menjawab pertanyaan. Asisten AI yang bisa kerja sendiri bisa diberi tugas sampai selesai. Contohnya ia membuat daftar calon pembeli, lalu melaporkannya kepadamu.</p></div>
+      <div class="card"><div class="icon">🎯</div><h3>Cara memberi perintah yang jelas</h3><p>Kamu belajar cara menulis perintah yang lengkap. Sebutkan tugasnya apa. Sebutkan untuk siapa. Sebutkan hasil yang kamu mau. Dengan begitu, AI tidak menjawab asal-asalan. Contohnya: &ldquo;Buatkan tulisan jualan sepatu untuk ibu-ibu, pendek saja.&rdquo;</p></div>
+      <div class="card"><div class="icon">📣</div><h3>Asisten AI untuk jualan, isi media sosial, dan urusan kantor</h3><p>Ia bisa membantu membuat kalimat pembuka yang menarik. Ia bisa membantu membuat tulisan pendamping foto jualan. Ia bisa membantu membuat naskah video pendek. Ia bisa membantu mencatat calon pembeli dan harga pesaing di sekitarmu. Ia juga bisa membantu membuat surat. Semua mengikuti aturan kerja yang kamu buat.</p></div>
+      <div class="card"><div class="icon">💬</div><h3>WhatsApp usaha yang bekerja sendiri, tapi tetap aman</h3><p>Pesan sambutan bisa terkirim sendiri. Jawaban untuk pertanyaan yang sering muncul bisa disiapkan lebih dulu. Daftar barang jualan bisa ditunjukkan ke pembeli. Calon pembeli bisa diberi tanda, misalnya &ldquo;sudah tanya harga&rdquo;. Semua lewat cara resmi dari WhatsApp. Nomor kamu jadi tidak mudah diblokir.</p></div>
+      <div class="card"><div class="icon">🛡️</div><h3>Aman dari penipuan di internet</h3><p>Kamu belajar mengenali situs palsu. Kamu belajar mengenali pesan palsu yang mengaku petugas. Kamu juga belajar mengenali jebakan dompet digital. Dompet digital adalah tempat menyimpan uang atau koin digital di HP. Jebakan itu bisa menguras isinya sampai habis. Kamu belajar sebelum jadi korban.</p></div>
+      <div class="card"><div class="icon">🧭</div><h3>Aturan kerja yang jelas untuk asisten AI</h3><p>Kamu tentukan tugas tetapnya. Contohnya setiap pagi ia merangkum chat dari pembeli. Kamu tentukan waktunya. Kamu tentukan hal yang harus minta izin dulu kepadamu. Kamu juga belajar cara memeriksa hasilnya. Asisten AI jalan sendiri. Kamu hanya memutuskan hal penting.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Setelah kelas, kamu membawa pulang apa?</h2>
+    <p class="sub">Hasil nyata yang bisa langsung dipakai. Bukan hanya catatan.</p>
+    <div class="card">
+      <ul class="check">
+        <li><strong>1 asisten AI buatanmu sendiri</strong> yang sudah dicoba dan bisa jalan di kelas</li>
+        <li><strong>Contoh perintah siap pakai</strong> untuk jualan, isi media sosial, urusan kantor, dan WhatsApp. Tinggal ganti isinya sesuai kebutuhanmu.</li>
+        <li><strong>Aturan kerja asisten AI milikmu sendiri, cukup 1 halaman.</strong> Isinya tugas, waktu kerja, batas yang tidak boleh dilanggar, dan cara memeriksa hasil.</li>
+        <li><strong>Daftar cek keamanan data</strong> dan cara menghindari penipuan</li>
+        <li><strong>Surat tanda selesai kelas dan rekaman kelas</strong></li>
+        <li><strong>Grup teman sekelas</strong> untuk bertanya selama 30 hari setelah kelas</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Isi kelas — 6 pertemuan</h2>
+    <p class="sub">Waktunya bisa diatur. Jam pertemuan disepakati bersama peserta dan penyelenggara.</p>
+    <div class="grid">
+      <div class="sesi"><div class="no">1</div><div><h3>Bedanya asisten AI yang bisa kerja sendiri dan AI penjawab chat</h3><p>Kamu belajar bedanya dengan contoh nyata. Contohnya alur kerja membuat isi media sosial dengan kerja otomatis, dari ide sampai jadi tulisan. Latihan: pilih 1 pekerjaan yang kamu ulang-ulang setiap hari. Pekerjaan itu jadi tugas pertama asisten AI-mu.</p></div></div>
+      <div class="sesi"><div class="no">2</div><div><h3>Cara memberi perintah yang baik</h3><p>Kamu belajar menulis perintah yang jelas. Kamu belajar membuat aturan kerja tetap. Kamu belajar menentukan hal yang harus minta izin dulu. Kamu juga belajar memeriksa hasil kerja AI. Latihan: ubah perintah yang kurang jelas jadi perintah yang lengkap.</p></div></div>
+      <div class="sesi"><div class="no">3</div><div><h3>Asisten AI untuk jualan, isi media sosial, dan urusan kantor</h3><p>Kamu melihat contoh pemakaian di tiga bidang itu. Kamu juga dapat contoh siap pakainya. Latihan: buat 1 hasil nyata untuk pekerjaanmu. Contohnya tulisan jualan tokomu. Lalu nilai hasilnya, bagus atau belum.</p></div></div>
+      <div class="sesi"><div class="no">4</div><div><h3>WhatsApp usaha yang bekerja sendiri dan tetap aman</h3><p>Kamu belajar bedanya WhatsApp usaha biasa dan jalur resmi untuk usaha yang lebih besar. Kamu belajar membuat jawaban cepat. Contohnya jawaban untuk pertanyaan &ldquo;berapa harganya?&rdquo; Kamu belajar membuat daftar barang jualan. Kamu belajar memberi tanda pada calon pembeli. Latihan: buat pesan sambutan dan 3 jawaban cepat yang siap dipakai.</p></div></div>
+      <div class="sesi"><div class="no">5</div><div><h3>Menjaga data tetap aman dan menghindari penipuan</h3><p>Kamu belajar data apa yang tidak boleh diberikan ke AI. Contohnya kata sandi dan nomor rahasia bank. Kamu belajar penipuan yang memakai nama AI. Kamu juga belajar jebakan dompet digital yang bisa menguras isinya sampai habis. Latihan: buat daftar cek keamanan untuk dirimu sendiri.</p></div></div>
+      <div class="sesi"><div class="no">6</div><div><h3>Latihan: buat asisten AI pertamamu</h3><p>Kamu membuatnya sambil dibimbing. Kamu coba apakah ia sudah bisa jalan. Kamu ceritakan hasilnya sebentar ke peserta lain. Kamu juga buat rencana pemakaian untuk 7 hari ke depan.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Waktu belajar</h2>
+    <p class="sub">Waktunya bisa diatur. Kamu bisa ikut dari mana saja.</p>
+    <div class="jadwal">
+      <p>📅 Tanggal belajar</p>
+      <p class="big">[tanggal menyusul]</p>
+      <p>Belajar dari rumah lewat Zoom atau Google Meet. Waktunya bisa diatur sesuai kesepakatan peserta dan penyelenggara. Tautan masuk kelas dikirim ke peserta lewat WhatsApp.</p>
+    </div>
+  </section>
+
+  <section id="harga">
+    <h2>Pilihan harga</h2>
+    <p class="sub">Ada tiga pilihan. Isi kelasnya sama. Bedanya hanya waktu daftar dan bantuan tambahan.</p>
+    <div class="usulan">⚠️ MASIH USULAN — harga di bawah ini masih usulan. Harga ini menunggu keputusan Pemilik Ai. Harga belum tetap. Harga bisa berubah sebelum pendaftaran resmi dibuka.</div>
+    <div class="harga-grid">
+      <div class="paket">
+        <h3>Daftar Lebih Awal</h3>
+        <p class="untuk">Untuk yang daftar paling awal. Harganya paling murah.</p>
+        <div class="angka">Rp299.000<span> /peserta</span></div>
+        <ul>
+          <li>Ikut kelas penuh, waktunya bisa diatur</li>
+          <li>Contoh perintah siap pakai</li>
+          <li>Aturan kerja asisten AI milikmu, 1 halaman</li>
+          <li>Daftar cek keamanan dan cara menghindari penipuan</li>
+          <li>Surat tanda selesai dan rekaman kelas</li>
+          <li>Grup teman sekelas selama 30 hari</li>
+        </ul>
+        <a class="btn" href="https://wa.me/62895377009084?text=Halo%20Bos%20Doyok%2C%20saya%20mau%20daftar%20kelas%20%22BOSS%20AI%22%20pilihan%20Daftar%20Lebih%20Awal.%0ANama%3A%20%0ABidang%20usaha%2Fpekerjaan%3A%20">Daftar Lebih Awal</a>
+      </div>
+      <div class="paket populer">
+        <span class="tag">PALING BANYAK DIPILIH</span>
+        <h3>Harga Biasa</h3>
+        <p class="untuk">Harga biasa setelah masa daftar lebih awal selesai.</p>
+        <div class="angka">Rp449.000<span> /peserta</span></div>
+        <ul>
+          <li>Ikut kelas penuh, waktunya bisa diatur</li>
+          <li>Contoh perintah siap pakai</li>
+          <li>Aturan kerja asisten AI milikmu, 1 halaman</li>
+          <li>Daftar cek keamanan dan cara menghindari penipuan</li>
+          <li>Surat tanda selesai dan rekaman kelas</li>
+          <li>Grup teman sekelas selama 30 hari</li>
+        </ul>
+        <a class="btn" href="https://wa.me/62895377009084?text=Halo%20Bos%20Doyok%2C%20saya%20mau%20daftar%20kelas%20%22BOSS%20AI%22%20pilihan%20Harga%20Biasa.%0ANama%3A%20%0ABidang%20usaha%2Fpekerjaan%3A%20">Daftar Harga Biasa</a>
+      </div>
+      <div class="paket">
+        <h3>Paket Lengkap</h3>
+        <p class="untuk">Kelas plus dibimbing sendiri secara pribadi.</p>
+        <div class="angka">Rp799.000<span> /peserta</span></div>
+        <ul>
+          <li>Semua yang ada di pilihan Harga Biasa</li>
+          <li>Bisa bertanya dan dibimbing sendiri setelah kelas</li>
+          <li>Aturan kerja dan asisten AI milikmu diperiksa dan diberi masukan</li>
+          <li>Pertanyaanmu didahulukan di grup teman sekelas</li>
+        </ul>
+        <a class="btn" href="https://wa.me/62895377009084?text=Halo%20Bos%20Doyok%2C%20saya%20mau%20daftar%20kelas%20%22BOSS%20AI%22%20pilihan%20Paket%20Lengkap.%0ANama%3A%20%0ABidang%20usaha%2Fpekerjaan%3A%20">Daftar Paket Lengkap</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tanya jawab</h2>
+    <p class="sub">Belum ada jawabannya di sini? Tanya langsung lewat WhatsApp.</p>
+    <details>
+      <summary>Apakah harus bisa membuat program komputer?</summary>
+      <p>Tidak harus. Kelas ini dibuat untuk orang yang tidak bisa membuat program komputer. Kamu cukup bisa memakai WhatsApp dan membuka situs di HP atau komputer.</p>
+    </details>
+    <details>
+      <summary>Apakah perlu komputer mahal atau aplikasi berbayar?</summary>
+      <p>Tidak perlu. HP dan komputer biasa sudah cukup. Alat yang dipakai gratis. Contohnya WhatsApp untuk usaha, aplikasi untuk membuka internet, dan akun AI gratis. Pilihan alat resminya diumumkan sebelum kelas, supaya semua peserta memakai alat yang sama. Kamu tidak wajib punya kartu kredit.</p>
+    </details>
+    <details>
+      <summary>Belajarnya dari rumah atau bertemu langsung?</summary>
+      <p>Belajarnya dari rumah lewat Zoom atau Google Meet. Waktunya bisa diatur sesuai kesepakatan peserta dan penyelenggara. Sampaikan waktu yang cocok untukmu saat mendaftar.</p>
+    </details>
+    <details>
+      <summary>Bagaimana cara daftar dan bayar?</summary>
+      <p>Tekan tombol WhatsApp di halaman ini. Tulis nama dan pekerjaan atau usahamu. Setelah itu, petugas akan membalas. Kamu diberi tahu apakah tempat masih ada dan bagaimana cara membayarnya. Harga yang berlaku adalah harga tetap yang diumumkan penyelenggara.</p>
+    </details>
+    <details>
+      <summary>Apakah dapat surat tanda selesai dan rekaman?</summary>
+      <p>Ya. Surat tanda selesai dikirim dalam bentuk berkas PDF. Syaratnya, kamu ikut pertemuan dan mengumpulkan tugas akhir. Surat dikirim paling lambat 3 hari setelah kelas. Kamu juga dapat rekaman kelas dan grup teman sekelas selama 30 hari.</p>
+    </details>
+    <details>
+      <summary>Kalau tidak bisa hadir, bagaimana?</summary>
+      <p>Aturan pindah waktu dan pengembalian uang diumumkan tertulis sebelum kamu membayar. Tanyakan dulu ke petugas lewat WhatsApp. Pastikan jelas sebelum kamu mengirim uang.</p>
+    </details>
+  </section>
+
+  <section>
+    <div class="cta">
+      <h2>Siap punya asisten AI pertamamu?</h2>
+      <p>Kamu latihan langsung di kelas. Kamu pulang membawa asisten AI yang sudah bisa jalan. Kamu juga membawa contoh siap pakai dan aturan kerja milikmu sendiri. Amankan tempatmu lewat WhatsApp.</p>
+      <a class="btn" href="https://wa.me/62895377009084?text=Halo%20Bos%20Doyok%2C%20saya%20mau%20daftar%20kelas%20%22BOSS%20AI%22.%0ANama%3A%20%0ABidang%20usaha%2Fpekerjaan%3A%20%0APilihan%20harga%3A%20Daftar%20Lebih%20Awal%20%2F%20Harga%20Biasa%20%2F%20Paket%20Lengkap">Daftar lewat WhatsApp<small>0895-3770-09084</small></a>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Kelas &ldquo;BOSS AI&rdquo; · Penyelenggara: Pemilik Ai<br>
+    Harga di halaman ini masih usulan. Harga menunggu keputusan penyelenggara.
+  </div>
+</footer>
+
+<div class="sticky">
+  <a class="btn" href="https://wa.me/62895377009084?text=Halo%20Bos%20Doyok%2C%20saya%20mau%20daftar%20kelas%20%22BOSS%20AI%22.%0ANama%3A%20%0ABidang%20usaha%2Fpekerjaan%3A%20%0APilihan%20harga%3A%20Daftar%20Lebih%20Awal%20%2F%20Harga%20Biasa%20%2F%20Paket%20Lengkap">Daftar lewat WhatsApp</a>
+</div>
+
+</body>
+</html>
